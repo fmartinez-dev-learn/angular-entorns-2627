@@ -28,5 +28,8 @@ export class Producte {
     return this.preu * 1.21;
   }
 
+
+
+  
   
 }

@@ -1,0 +1,18 @@
+<!-- Aquest fitxer conte la vista: estructura HTML y Vindings. -->
+<!--
+<div class="tarjeta">
+<h2>{{nom}}</h2>
+    <p>Preu: {{preu}}€</p>
+    <p>{{estoc}}</p>
+    <p> Preu amb iva (21%): {{preu * 1.21}} </p>
+    <p>{{estoc > 0 ? 'Disponible' : 'Esgotat'}}</p>
+    <p> Nom en majuscules {{nom.toUpperCase()}}</p>
+</div>
+-->
+
+<div class="tarjeta">
+  <h2>{{producte.nom}}</h2>
+  <p class="categoria">{{producte.categoria}}</p>
+  <p class="preu">{{producte.preu}}€</p>
+  <p>Estoc: {{producte.estoc}} unitats</p>
+</div>

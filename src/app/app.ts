@@ -4,9 +4,12 @@ import { Producte as ProducteInterface } from './interfaces/producte';
 import { Producte } from './producte';
 import { findById, formatarElement, getActius, videojocs } from './models/videojocs';
 import { ColeccioVideojocs } from './coleccio-videojocs';
+import { Tarjeta } from "./components/tarjeta/tarjeta";
+import { Perfil } from "./components/perfil/perfil";
+
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  imports: [RouterOutlet, Tarjeta, Perfil],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
@@ -45,7 +48,8 @@ producte: ProducteInterface = {
   nom: 'PC',
   preu: 999,
   disponible: true,
-  descripcio: 'Gaming PC'
+  descripcio: 'Gaming PC',
+
 }
 
 producte2: ProducteInterface = {
@@ -53,9 +57,19 @@ producte2: ProducteInterface = {
   nom: 'IVAN',
   preu: 20,
   disponible: true,
-  descripcio: 'Persona con derechos'
+  descripcio: 'Persona con derechos',
 }
-products: ProducteInterface[] = [this.producte, this.producte2];
+
+producte3: ProducteInterface = {
+  id: 3,
+  nom: 'Ordinador Gamer Pro',
+  preu: 1299,
+  estoc: 100,
+  disponible: true,
+  categoria: 'Perifèrics',
+};
+
+productes: ProducteInterface[] = [this.producte, this.producte2, this.producte3];
 
 
 // == TASQUES DEL DIA 1: ==
@@ -75,7 +89,7 @@ mostrarDescompte(): void {
 }
 
 constructor() {
-  console.log(this.products);
+  console.log(this.productes);
   this.mostrarDescompte();
 
   // PART B: Dades mock i funcions
@@ -132,6 +146,6 @@ AB: videojocs = {
 
 Llista: videojocs[] = [this.KAR, this.DKB, this.KTO, this.KAC, this.AB];
 
-
+ciutats: string[] = ['Lleida', 'Barcelona', 'Madrid', 'València', 'Sevilla', 'Bilbao', 'Zaragoza', 'Málaga', 'Murcia', 'Palma de Mallorca'];
 
 }

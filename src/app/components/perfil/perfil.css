@@ -1,0 +1,13 @@
+.perfil{
+border: 1px solid #000000;
+border-radius: 8px;
+padding: 16px;
+margin: 8px;
+width: 250px;
+display: inline-block;
+}
+
+h2 {
+color: #ff04ff;
+font-size: 1.1rem;
+}

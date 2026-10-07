@@ -1,0 +1,13 @@
+<div class="perfil">
+  <h2>{{ nom }} {{ cognom }}</h2>
+  <p>Nom: {{ nom }}</p>
+  <p>Cognom: {{ cognom }}</p>
+  <p>Edat: {{ edat }}</p>
+  <p>Cicle: {{ cicle }}</p>
+  <p>Nom complet en majúscules: {{ (nom + ' ' + cognom).toUpperCase() }}</p>
+  <p>És major d'edat? {{ edat >= 18 ? 'Sí' : 'No' }}</p>
+  <p>Any de naixement: {{ 2026 - edat }}</p>
+  <p>Nom complet: {{ nomComplet }}</p>
+  <p>Inicials: {{ inicials }}</p>
+  <p>Generació: {{ generacio }}</p>
+</div>
