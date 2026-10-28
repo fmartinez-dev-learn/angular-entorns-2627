@@ -1,0 +1,67 @@
+:host {
+  display: block;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px;
+  font-family: Arial, sans-serif;
+  color: #1e293b;
+}
+
+.seccio {
+  margin: 28px 0;
+}
+
+.comptador {
+  font-weight: 700;
+}
+
+.graella {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.targeta-videojoc,
+.targeta-producte {
+  padding: 16px;
+  border: 2px solid #cbd5e1;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.targeta-videojoc.al-carret {
+  border-color: #15803d;
+  background: #f0fdf4;
+}
+
+.targeta-producte.sense-estoc {
+  opacity: 0.65;
+  background: #f8fafc;
+}
+
+.targeta-producte img {
+  width: 100%;
+  height: 130px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.estoc-baix {
+  color: #b45309;
+  font-weight: 700;
+}
+
+button {
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 6px;
+  background: #2563eb;
+  color: #fff;
+  cursor: pointer;
+}
+
+button:disabled,
+.boto-afegit {
+  background: #64748b;
+  cursor: not-allowed;
+}

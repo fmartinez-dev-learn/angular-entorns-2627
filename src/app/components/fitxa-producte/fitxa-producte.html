@@ -1,0 +1,12 @@
+<article [class]="classeEstoc" [class.confirmat]="afegitAlCarret">
+  <img [src]="producte().imatgeUrl" [alt]="producte().nom" [title]="producte().nom" />
+  <h3>{{ producte().nom }}</h3>
+  <p>{{ producte().descripcio }}</p>
+  <p><strong>Categoria:</strong> {{ producte().categoria }}</p>
+  <p>Estoc: {{ producte().estoc }}</p>
+  <p><strong>Preu:</strong> {{ producte().preu }} €</p>
+
+  <button type="button" [disabled]="afegitAlCarret || !teEstoc" (click)="afegir()">
+    {{ afegitAlCarret ? 'Afegit al carret' : teEstoc ? 'Afegir al carret' : 'Sense estoc' }}
+  </button>
+</article>

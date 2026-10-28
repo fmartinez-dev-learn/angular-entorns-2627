@@ -1,3 +1,4 @@
+<!--
 <div class="perfil">
   <h2>{{ nom }} {{ cognom }}</h2>
   <p>Nom: {{ nom }}</p>
@@ -11,3 +12,62 @@
   <p>Inicials: {{ inicials }}</p>
   <p>Generació: {{ generacio }}</p>
 </div>
+-->
+
+<!-- BOTÓN GLOBAL PARA MOSTRAR / OCULTAR DESCRIPCIONES -->
+<button (click)="toggleDescripcio()">
+  {{ mostrarDescripcio ? 'Ocultar descripció' : 'Mostrar descripció' }}
+</button>
+
+<!-- PRODUCTO INDIVIDUAL -->
+<div class="perfil">
+  <h2>{{ producteEX.nom }}</h2>
+  <p class="categoria">{{ producteEX.categoria }}</p>
+  <p class="preu">{{ producteEX.preu }}€</p>
+
+  <!-- ETIQUETAS SEGÚN EL PRECIO -->
+  @if (producteEX.preu == 0) {
+    <span class="etiqueta gratui">Gratuït</span>
+  } @else if (producteEX.preu < 20) {
+    <span class="etiqueta oferta">Oferta</span>
+  } @else if (producteEX.preu > 100) {
+    <span class="etiqueta premium">Premium</span>
+  }
+
+  <p>Estoc: {{ producteEX.estoc }} unitats</p>
+
+  <!-- DESCRIPCIÓN CON @IF SEGÚN EL BOTÓN -->
+  @if (mostrarDescripcio) {
+    <p class="descripcio">{{ producteEX.descripcio }}</p>
+  }
+</div>
+
+<!-- LISTADO DE PRODUCTOS EN EL @FOR -->
+@for (producte of productes; track producte.id) {
+  <div class="perfil" [class.destacat]="producte.categoria == 'informàtica'">
+    <h2>{{ producte.nom }}</h2>
+    <p class="categoria">{{ producte.categoria }}</p>
+    <p class="preu">{{ producte.preu }}€</p>
+
+    <!-- ETIQUETAS SEGÚN EL PRECIO -->
+    @if (producte.preu == 0) {
+      <span class="etiqueta gratui">Gratuït</span>
+    } @else if (producte.preu < 20) {
+      <span class="etiqueta oferta">Oferta</span>
+    } @else if (producte.preu > 100) {
+      <span class="etiqueta premium">Premium</span>
+    }
+
+    <p>Estoc: {{ producte.estoc }} unitats</p>
+
+    <!-- DESCRIPCIÓN CON @IF SEGÚN EL BOTÓN -->
+    @if (mostrarDescripcio) {
+      <p class="descripcio">{{ producte.descripcio }}</p>
+    }
+
+    <!-- DESTACADO ABAJO DEL TODO -->
+    @if (producte.categoria == 'informàtica') {
+      <div class="badge-destacat">Producte Destacat</div>
+    }
+  </div>
+}

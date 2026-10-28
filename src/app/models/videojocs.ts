@@ -3,6 +3,7 @@ export interface videojocs {
   nom: string;
   preu: number;
   segonaMa: boolean;
+  alCarret: boolean;
   descripcio?: string; //el ? vol dir que es opcional
 }
 

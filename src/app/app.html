@@ -1,44 +1,39 @@
-<!-- app.html -->
-<h2> El meu catáleg</h2>
-<!-- SENSE FOR REPETITIU-->
-<app-tarjeta />
-<app-tarjeta />
-<app-tarjeta />
-<!--
-<app-perfil />
-<app-perfil />
-<app-perfil />
--->
-<!--AMB @for una sola liniaamb tants elements com calguin-->
-@for (producte of productes; track producte.id) {
-<app-tarjeta />
-}
-<!-- Exemples de @for amb ciutats, comentats temporalment:
-@for (ciutat of ciutats; track ciutat) {
-<p> {{ciutat}} </p>
-}
-index es una variable especial que conté l'índex de l'element (comença per 0):
-@for (ciutat of ciutats; track ciutat; let i = $index) {
-<p> {{i+1}}. {{ciutat}} </p>
-}
-Un altre exemple amb l'índex:
-@for (ciutat of ciutats; track ciutat; let i = $index) {
-<p> {{i+1}}. {{ciutat}} </p>
-}
+<h1>El meu catàleg</h1>
 
-Exemple amb @empty:
-@for (ciutat of ciutats; track ciutat) {
-<p> {{ciutat}} </p>
-}
-@empty {
-<p> No hi ha ciutats per mostrar </p>
-}
--->
-<!-- crea un array de minim 5 elements al app.ts
-usa @for per mostrar els elements de l'array
-$index per mostrar l'ordre-->
-@for (videojoc of Llista; track videojoc.id; let i = $index) {
-  <p>{{ i + 1 }}. {{ videojoc.nom }}. {{ videojoc.preu }}. {{ videojoc.segonaMa }}. {{ videojoc.descripcio }}</p>
-}
+<section class="seccio">
+  <h2>Videojocs</h2>
+  <p class="comptador">Elements al carret: {{ totalAlCarret }}</p>
 
+  <div class="graella">
+    @for (videojoc of Llista; track videojoc.id) {
+      <article class="targeta-videojoc" [class.al-carret]="videojoc.alCarret">
+        <h3>{{ videojoc.nom }}</h3>
+        <p>{{ videojoc.descripcio || 'Sense descripció' }}</p>
+        <p><strong>Preu:</strong> {{ videojoc.preu }} €</p>
+        <p>{{ videojoc.segonaMa ? 'Segona mà' : 'Nou' }}</p>
+
+        <button
+          type="button"
+          [disabled]="videojoc.alCarret"
+          [class.boto-afegit]="videojoc.alCarret"
+          [attr.aria-pressed]="videojoc.alCarret"
+          (click)="afegirAlCarret(videojoc.id)">
+          {{ videojoc.alCarret ? 'Afegit al carret' : 'Afegir al carret' }}
+        </button>
+      </article>
+    }
+  </div>
+</section>
+
+<section class="seccio">
+  <h2>ProductesLab: Property Binding</h2>
+  <div class="graella">
+    @for (producte of productesLab; track producte.id) {
+      <app-fitxa-producte [producte]="producte" />
+    }
+  </div>
+</section>
+
+<app-info></app-info>
+<app-perfil></app-perfil>
 <router-outlet />
