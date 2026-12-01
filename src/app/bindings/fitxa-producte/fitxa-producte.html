@@ -1,0 +1,10 @@
+<article [class] = "classesFitxa" [class.al-carret] = "enCarret">
+    <img [src]="imatgeSegura" [alt] = "producte.nom" class="imatge">
+    <h2>{{producte.nom}}</h2>
+    <p class="preu" [style.color] = "producte.preu > 500 ? '#C00000' : '#1f4e79'">{{producte.preu}} €</p>
+    <button class="btn-compra" [disabled]="!teEstoc || enCarret" (click)="clicAfegir()">{{enCarret ? 'Al Carret' : 'Afegir al carret'}}</button>
+    @if (enCarret){
+        <button class="btn-compra" (click)="clicTreure()">Treure</button>
+    }
+    <a [href]="urlFitxa" [title]="'Fitxa de ' + producte.nom" target="_blank">Més informació</a>
+</article>
