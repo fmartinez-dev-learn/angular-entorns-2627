@@ -16,5 +16,8 @@ h2 {
     color: #1F4E79;
     font-size: 1.1rem;
 }
-
-/*COM MOSTRO AQUEST COMPONENT??????*/
+.tarjeta img{
+    width: 100%;
+    height: 150px;
+    border-radius: 6px;
+}

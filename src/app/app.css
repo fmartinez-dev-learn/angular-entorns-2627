@@ -1,0 +1,17 @@
+.capcalera{
+    padding: 12px 24px;
+    background: #1f3a5f;
+}
+
+.capcalera a{
+    color: white;
+    text-decoration: none;
+    margin-left: 16px;
+}
+
+.capcalera a.actiu{
+    background: #ffd166;
+    color: #1f3a5f;
+    font-weight: bold;
+    padding: 2px;
+}

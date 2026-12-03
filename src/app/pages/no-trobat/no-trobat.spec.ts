@@ -1,17 +1,17 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { Perfil } from './perfil';
+import { NoTrobat } from './no-trobat';
 
-describe('Perfil', () => {
-  let component: Perfil;
-  let fixture: ComponentFixture<Perfil>;
+describe('NoTrobat', () => {
+  let component: NoTrobat;
+  let fixture: ComponentFixture<NoTrobat>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [Perfil],
+      imports: [NoTrobat],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(Perfil);
+    fixture = TestBed.createComponent(NoTrobat);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });

@@ -1,0 +1,20 @@
+@if (producte; as p){
+    <article>
+        <img [src]="p.imatgeUrl" [alt]="p.nom" />
+        <div>
+            <span> {{ p.categoria }}</span>
+            <span class="estat" [ngClass]="{disponible: p.estoc >0, esgotat: p.estoc === 0, destacat: p.preu > 500}">
+             {{ p.estoc > 0 ? p.estoc + 'unitats dispo' : 'Esgotat'}}    
+            </span>
+        </div>
+        <nav>
+            <a [routerLink] = "['/botiga', p.id - 1]"> ANTERIOR </a>
+            <a routerLink = '/botiga'> Torar a botiga  </a>
+            <a [routerLink] = "['/botiga', p.id + 1]"> SEGÜENT </a>
+        </nav>
+    </article>
+} @else {
+    <section>
+        <h2> El producte no exiteix</h2>
+    </section>
+}
