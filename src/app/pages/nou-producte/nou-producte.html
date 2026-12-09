@@ -1,0 +1,34 @@
+<section class="nou">
+    <h1>Nou producte</h1>
+
+    <form [formGroup]="form" 
+          (ngSubmit)="desar()">
+        <label for="nom">Nom
+        <input id="nom" type="text" formControlName="nom" />
+        </label>
+        <label for="preu">Preu
+        <input id="preu" type="number" formControlName="preu" />
+        </label>
+        <label for="estoc">Estoc
+        <input id="estoc" type="number" formControlName="estoc" />
+        </label>
+        <label for="categoria">Categoria
+        <select id="categoria" formControlName="categoria">
+            @for (categoria of categories; track categoria) {
+                <option [value]="categoria">{{ categoria }}</option>
+            }
+        </select>
+        </label>
+
+        <label for="imatgeUrl">Url de la imatge
+        <input id="imatgeUrl" type="text" formControlName="imatgeUrl" />
+        </label>
+        <br>
+        <label>Descripcio
+        <textarea formControlName="descripcio"></textarea>
+        </label><br>
+        <button type="submit" [disabled]="form.invalid">Afegir</button>
+    </form>
+
+    <pre>{{ form.value | json }}</pre>
+</section>

@@ -7,6 +7,7 @@ export interface Producte {
     preu: number;
     estoc: number;
     categoria: string;
-    disponible: boolean;
+    disponible?: boolean;
+    imatgeUrl?: string;
     descripcio?: string;
 }

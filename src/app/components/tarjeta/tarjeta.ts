@@ -2,7 +2,6 @@
 
 import { Component } from '@angular/core';
 import { Producte } from '../../interfaces/producte';
-import { Producte2 } from '../../interfaces/producte2';
 
 @Component({
   selector: 'app-tarjeta',
@@ -51,7 +50,7 @@ export class Tarjeta {
     return 'Disponible';
   }
 
-  producteXif: Producte2 = {
+  producteXif: Producte = {
     id: 1,
     nom: 'Castanya',
     preu: 12,

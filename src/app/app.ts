@@ -63,16 +63,6 @@ export class App {
       categoria: 'informatica'
     };
 
-    producte2: Producte = {
-      id: 2,
-      nom: 'Ivan',
-      preu: 5,
-      estoc : 2,
-      categoria: 'jkshda'
-    }
-
-    productes: Producte[] = [this.producte, this.producte2]; 
-
     p1 = new ProducteClass('Teclat', 89.99);
     
     constructor(){
@@ -87,6 +77,8 @@ export class App {
     //4. cerqueu la manera de mostrar el descompte amb un popup
   
 */
+/*
+
 ciutats: string[] = ['Barcelona', 'Madrid', 'Girona', 'Tarragona'];
 
 productes: Producte[] = [
@@ -94,5 +86,7 @@ productes: Producte[] = [
   { id: 2, nom: 'monitor', preu: 350, estoc: 3, categoria: 'pantallezs', disponible: true },
   { id: 3, nom: 'ratolí', preu: 45, estoc: 8, categoria: 'perifèrics', disponible: false },
 ];
+
+*/
     
 }
