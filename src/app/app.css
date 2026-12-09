@@ -1,0 +1,11 @@
+.capçalera {
+    padding: 12px 24px; 
+    background: #f8f9fa;
+}
+
+.capçalera a{
+    color: #000;
+    text-decoration: none;
+    margin-left: 15px;
+}
+
