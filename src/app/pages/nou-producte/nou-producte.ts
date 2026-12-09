@@ -1,12 +1,10 @@
 import { Component } from '@angular/core';
 import { JsonPipe } from '@angular/common';
-import { FormControl, FormGroup } from '@angular/forms';
-import { ReactiveFormsModule } from '@angular/forms';
+import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { inject } from '@angular/core';
 import { Router } from '@angular/router';
 import { Producte } from '../../interfaces/producte';
 import { PRODUCTES } from '../../bindings/botiga/data/producte/producte';
-
 @Component({
   selector: 'app-nou-producte',
   imports: [ReactiveFormsModule, JsonPipe],
@@ -20,16 +18,18 @@ export class NouProducte {
   categories = ['Informatica', 'Electrònica', 'Llar', 'Roba', 'Esports'];
 
   form = new FormGroup({
-    nom: new FormControl(''),
-    preu: new FormControl(0),
-    estoc: new FormControl(0),
-    categoria: new FormControl('Informatica'),
-    imatgeUrl: new FormControl(''),
-    descripcio: new FormControl(''),
-
+    nom: new FormControl('', { nonNullable: true, validators: [Validators.required] }),
+    preu: new FormControl(0, { nonNullable: true, validators: [Validators.required, Validators.minLength(3)] }),
+    estoc: new FormControl(0, { nonNullable: true, validators: [Validators.required, Validators.min(0.01)] }),
+    categoria: new FormControl('Informatica', { nonNullable: true, validators: [Validators.required] }),
+    imatgeUrl: new FormControl('', { nonNullable: true, validators: [Validators.required] }),
+    descripcio: new FormControl('', { nonNullable: true, validators: [Validators.required] }),
   });
 
   desar(): void {
+    if(this.form.invalid) {
+      return;
+    }
     const nouId = Math.max(0, ...PRODUCTES.map(p => p.id)) + 1;
     const nouProducte: Producte = {
       id: nouId,
