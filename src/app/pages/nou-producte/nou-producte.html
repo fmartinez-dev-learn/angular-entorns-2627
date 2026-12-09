@@ -1,36 +1,58 @@
 <section class="nou">
     <h1>Nou producte</h1>
 
-    <form [formGroup]="form" 
-          (ngSubmit)="desar()">
+    <form [formGroup]="form" (ngSubmit)="desar()">
         <label for="nom">Nom
         <input id="nom" type="text" formControlName="nom" />
-        </label>
+            @if (form.controls.nom.touched) {
+                @if (form.controls.nom.hasError('required')) {
+                    <small class="error">El nom és obligatori</small>
+                }
+                @if (form.controls.nom.hasError('minlength')) {
+                    <small class="error">Mínim 3 caràcters</small>
+                }
+            }
+        </label><br>
+
         <label for="preu">Preu
         <input id="preu" type="number" formControlName="preu" />
-        </label>
+            @if (form.controls.preu.touched) {
+                @if (form.controls.preu.hasError('required')) {
+                    <small class="error">El preu és obligatori</small>
+                }
+                @if (form.controls.preu.hasError('min')) {
+                    <small class="error">El preu ha de ser com a mínim 0,01</small>
+                }
+            }
+        </label><br>
+
         <label for="estoc">Estoc
         <input id="estoc" type="number" formControlName="estoc" />
-        </label>
+        </label><br>
+
         <label for="categoria">Categoria
         <select id="categoria" formControlName="categoria">
             @for (categoria of categories; track categoria) {
                 <option [value]="categoria">{{ categoria }}</option>
             }
         </select>
-        </label>
+        </label><br>
 
         <label for="imatgeUrl">Url de la imatge
         <input id="imatgeUrl" type="text" formControlName="imatgeUrl" />
-        </label>
-        <br>
-        <label>Descripcio
-        <textarea formControlName="descripcio"></textarea>
         </label><br>
-        <button type="submit" [disabled]="form.invalid">Afegir</button>
+
+        <label for="descripcio">Descripció
+        <textarea id="descripcio" formControlName="descripcio"></textarea>
+        </label><br>
+
+        <button type="submit" [disabled]="form.invalid">Envia</button>
     </form>
 
-    <pre>{{ form.value | json }}
-        
+    <pre>
+        {{ form.value | json }}
+        {{ form.controls.nom.errors | json }}
+        {{ form.controls.preu.errors | json }}
+        {{ form.status }}
     </pre>
 </section>
