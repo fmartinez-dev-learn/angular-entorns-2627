@@ -24,4 +24,8 @@ export class ProductesService {
     const nouId = Math.max(...PRODUCTES.map(p => p.id)) + 1;
     this.productes.push({id: nouId, ...dades});
   }
+
+  //mètode eliminar (id)
+  //get per categoria
+  //capçalera mostri quants productes estan esgotats
 }

@@ -3,7 +3,8 @@
         <a routerLink="/" routerLinkActive= "actiu" [routerLinkActiveOptions] = "{exact:true}"> Inici</a>
         <a routerLink="/botiga" routerLinkActive= "actiu"> Botiga</a>
         <a routerLink="/botiga/nou" routerLinkActive= "actiu"> + Nou Producte</a>
-    </nav>
+    </nav><br>
+    <span style="color: white;"> COMPTADOR:  {{productesService.getAll().length}}</span>
 
 </header>
 
