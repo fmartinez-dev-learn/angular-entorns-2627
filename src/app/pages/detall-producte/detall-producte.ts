@@ -1,8 +1,8 @@
-import { Component, Input } from '@angular/core';
+import { Component, inject, Input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Producte } from '../../interfaces/producte';
-import { PRODUCTES } from '../../data/productes';
 import { NgClass } from '@angular/common';
+import { ProductesService } from '../../services/productes-service';
 
 @Component({
   selector: 'app-detall-producte',
@@ -13,9 +13,10 @@ import { NgClass } from '@angular/common';
 export class DetallProducte {
   //el router hi posa els :id de la URL. Arriba com a text 
   @Input() id = '';
+  private productesService= inject(ProductesService);
 
   get producte(): Producte | undefined {
-    return PRODUCTES.find(p => p.id === Number(this.id))
+    return this.productesService.getById(Number(this.id));
   }
 
 }

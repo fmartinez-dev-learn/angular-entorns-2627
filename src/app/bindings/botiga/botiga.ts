@@ -1,8 +1,7 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { Producte } from '../../interfaces/producte';
-import { PRODUCTES } from '../../data/productes';
 import { Tarjeta } from '../../components/tarjeta/tarjeta';
-import { RouterLink } from '@angular/router';
+import { ProductesService } from '../../services/productes-service';
 
 @Component({
   selector: 'app-botiga',
@@ -12,7 +11,8 @@ import { RouterLink } from '@angular/router';
 })
 export class Botiga {
   title = 'Botiga';
-  productes: Producte[] = PRODUCTES;
+  private productesService= inject(ProductesService);
+  productes: Producte[] = this.productesService.getAll();
   carret: Producte[] = [];
 
   afegirAlCarret(p: Producte): void {
