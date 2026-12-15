@@ -2,8 +2,7 @@ import { JsonPipe } from '@angular/common';
 import { Router } from '@angular/router';
 import { Component, inject } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { PRODUCTES } from '../../data/productes';
-import { Producte } from '../../interfaces/producte';
+import { ProductesService } from '../../services/productes-service';
 
 @Component({
   selector: 'app-nou-producte',
@@ -13,6 +12,7 @@ import { Producte } from '../../interfaces/producte';
 })
 export class NouProducte {
   private router = inject (Router);
+  private productesService= inject(ProductesService);
   categories = ['Informàtica', 'Perifèrics', 'Pantalles', 'Àudio'];
 
   //FormControl - FormGroup
@@ -31,13 +31,9 @@ export class NouProducte {
 
   desar(): void{
     if(this.form.invalid) return;
-    const nouId = Math.max(...PRODUCTES.map(p => p.id)) + 1;
-    const nouProducte: Producte = {id: nouId, ...this.form.getRawValue()};
-
-    PRODUCTES.push(nouProducte);
+    this.productesService.afegir(this.form.getRawValue());
     this.form.reset();
     this.router.navigate(['/botiga']);
-
   }
 
 
